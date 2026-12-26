@@ -1,0 +1,77 @@
+/* ---------- Style 4: Ruled ---------- */
+/* Black lines separate titles, sections, and the code box. */
+.style-ruled {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.style-ruled h1 {
+  margin: 0 0 0.45em;
+  padding-bottom: 0.25em;
+  border-bottom: 3px double black;
+  font-size: 2rem;
+}
+
+.style-ruled h2 {
+  margin: 1.5em 0 0.4em;
+  padding-top: 0.35em;
+  border-top: 1px solid black;
+  font-size: 1.4rem;
+}
+
+.style-ruled h3 {
+  margin: 1.1em 0 0.3em;
+  font-size: 1.1rem;
+  text-decoration: underline;
+}
+
+.style-ruled p {
+  margin: 0 0 0.9em;
+}
+
+.style-ruled ul,
+.style-ruled ol {
+  margin: 0.5em 0 1em;
+  padding-left: 1.5em;
+}
+
+.style-ruled li {
+  margin: 0.25em 0;
+}
+
+.style-ruled blockquote {
+  margin: 1.2em 0;
+  padding: 0.6em 0;
+  border-top: 1px solid black;
+  border-bottom: 1px solid black;
+  font-style: italic;
+  text-align: center;
+}
+
+.style-ruled pre {
+  margin: 1.2em 0;
+  padding: 0.75em;
+  border: 3px double black;
+}
+
+.style-ruled table {
+  width: 100%;
+  margin: 1.2em 0;
+  border: 2px solid black;
+  border-collapse: collapse;
+  font-family: inherit;
+}
+
+.style-ruled th,
+.style-ruled td {
+  padding: 0.45em 0.55em;
+  border: 1px solid black;
+  text-align: left;
+  vertical-align: top;
+}
+
+.style-ruled hr {
+  margin: 1.6em 0;
+  border: 0;
+  border-top: 3px double black;
+}

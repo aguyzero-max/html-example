@@ -1,0 +1,69 @@
+/* ---------- Style 3: Spacious ---------- */
+/* Larger text, longer lines, and wide gaps between blocks. */
+.style-spacious {
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.style-spacious h1 {
+  margin: 0 0 0.5em;
+  font-size: 2.5rem;
+}
+
+.style-spacious h2 {
+  margin: 2em 0 0.6em;
+  font-size: 1.65rem;
+}
+
+.style-spacious h3 {
+  margin: 1.5em 0 0.4em;
+  font-size: 1.25rem;
+}
+
+.style-spacious p {
+  margin: 0 0 1.4em;
+}
+
+.style-spacious ul,
+.style-spacious ol {
+  margin: 0.8em 0 1.5em;
+  padding-left: 1.8em;
+}
+
+.style-spacious li {
+  margin: 0.45em 0;
+}
+
+.style-spacious blockquote {
+  margin: 1.6em 0;
+  padding: 0.2em 0 0.2em 1.25em;
+  border-left: 3px solid black;
+  font-style: italic;
+}
+
+.style-spacious pre {
+  margin: 1.6em 0;
+  padding: 1.1em;
+  border: 1px solid black;
+}
+
+.style-spacious table {
+  width: 100%;
+  margin: 1.6em 0;
+  border-collapse: collapse;
+  font-family: inherit;
+}
+
+.style-spacious th,
+.style-spacious td {
+  padding: 0.65em 0.75em;
+  border: 1px solid black;
+  text-align: left;
+  vertical-align: top;
+}
+
+.style-spacious hr {
+  margin: 2.2em 0;
+  border: 0;
+  border-top: 1px solid black;
+}
