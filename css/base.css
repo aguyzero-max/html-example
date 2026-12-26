@@ -33,11 +33,39 @@ body {
   margin-bottom: 30px;
 }
 
+/* Put the title and the GitHub button on one row. */
+.top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
 .site-title {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 22px;
   font-weight: bold;
   line-height: 1.2;
+}
+
+/* A simple link that looks like the style buttons. */
+.repo-button {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid black;
+  background: white;
+  color: black;
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.repo-button:focus-visible {
+  outline: 2px solid black;
+  outline-offset: 2px;
 }
 
 .intro {
