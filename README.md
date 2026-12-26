@@ -5,4 +5,4 @@ You don't have to credit me.
 
 I added comments to certain elements.
 
-ABot wrote the code the HTML & CSS code preview windows on the right, so recycling code from that part of the site is entirely up to you.
+ABot wrote the code for the HTML & CSS code preview windows on the right, so recycling code from that part of the site is entirely up to you.
