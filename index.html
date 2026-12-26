@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formatting Examples</title>
+
+  <!-- A blank icon keeps the browser from showing a favicon. -->
+  <link rel="icon" href="data:,">
+
+  <!-- All page styles. Every color is black or white. -->
+  <style>
+    /* ---------- Base page: black Times text on white ---------- */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: white;
+      color: black;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    body {
+      margin: 0;
+      background: white;
+      color: black;
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    /* Center the page and leave room at the edges. */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    /* ---------- Style picker ---------- */
+    /* The title, help text, and style buttons. */
+    .controls {
+      margin-bottom: 30px;
+    }
+
+    .site-title {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 0 16px;
+      font-size: 17px;
+      line-height: 1.45;
+    }
+
+    .style-picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .picker-label {
+      font-weight: bold;
+    }
+
+    /* Plain black-and-white buttons. The selected button gets an outline. */
+    .style-picker button {
+      margin: 0;
+      padding: 5px 12px;
+      border: 1px solid black;
+      border-radius: 0;
+      background: white;
+      color: black;
+      font-family: inherit;
+      font-size: 17px;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .style-picker button[aria-pressed="true"] {
+      text-decoration: underline;
+      outline: 2px solid black;
+      outline-offset: 2px;
+    }
+
+    .style-picker button:focus-visible,
+    .example-page a:focus-visible {
+      outline: 2px solid black;
+      outline-offset: 2px;
+    }
+
+    /* ---------- Shared example-page rules ---------- */
+    /* These rules apply to every style. The style rules come after them. */
+    .example-page {
+      color: black;
+    }
+
+    .example-page > :first-child {
+      margin-top: 0;
+    }
+
+    .example-page > :last-child {
+      margin-bottom: 0;
+    }
+
+    .example-page h1,
+    .example-page h2,
+    .example-page h3 {
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    /* Links stay black and underlined, even after they are visited. */
+    .example-page a {
+      color: black;
+      text-decoration: underline;
+    }
+
+    .example-page a:visited {
+      color: black;
+    }
+
+    /* Code uses the same Times text as the rest of the page. */
+    .example-page code,
+    .example-page pre {
+      font-family: inherit;
+    }
+
+    .example-page code {
+      padding: 0 0.25em;
+      border: 1px solid black;
+    }
+
+    .example-page pre {
+      overflow-x: auto;
+    }
+
+    .example-page pre code {
+      padding: 0;
+      border: 0;
+    }
+
+    .example-page hr {
+      color: black;
+    }
+
+    /* ---------- Style 1: Plain (the starting style) ---------- */
+    /* Normal reading size and spacing. */
+    .style-plain {
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .style-plain h1 {
+      margin: 0 0 0.35em;
+      font-size: 2.1rem;
+    }
+
+    .style-plain h2 {
+      margin: 1.3em 0 0.4em;
+      font-size: 1.45rem;
+    }
+
+    .style-plain h3 {
+      margin: 1.1em 0 0.3em;
+      font-size: 1.15rem;
+    }
+
+    .style-plain p {
+      margin: 0 0 0.9em;
+    }
+
+    .style-plain ul,
+    .style-plain ol {
+      margin: 0.5em 0 1em;
+      padding-left: 1.5em;
+    }
+
+    .style-plain li {
+      margin: 0.2em 0;
+    }
+
+    .style-plain blockquote {
+      margin: 1em 0;
+      padding-left: 1em;
+      border-left: 3px solid black;
+      font-style: italic;
+    }
+
+    .style-plain pre {
+      margin: 1em 0;
+      padding: 0.75em;
+      border: 1px solid black;
+    }
+
+    .style-plain table {
+      width: 100%;
+      margin: 1em 0;
+      border-collapse: collapse;
+      font-family: inherit;
+    }
+
+    .style-plain th,
+    .style-plain td {
+      padding: 0.4em 0.55em;
+      border: 1px solid black;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .style-plain hr {
+      margin: 1.4em 0;
+      border: 0;
+      border-top: 1px solid black;
+    }
+
+    /* ---------- Style 2: Compact ---------- */
+    /* Smaller text, tighter lines, and small gaps between blocks. */
+    .style-compact {
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .style-compact h1 {
+      margin: 0 0 0.2em;
+      font-size: 1.55rem;
+    }
+
+    .style-compact h2 {
+      margin: 0.75em 0 0.2em;
+      font-size: 1.15rem;
+    }
+
+    .style-compact h3 {
+      margin: 0.65em 0 0.15em;
+      font-size: 1rem;
+    }
+
+    .style-compact p {
+      margin: 0 0 0.45em;
+    }
+
+    .style-compact ul,
+    .style-compact ol {
+      margin: 0.25em 0 0.5em;
+      padding-left: 1.25em;
+    }
+
+    .style-compact li {
+      margin: 0;
+    }
+
+    .style-compact blockquote {
+      margin: 0.5em 0;
+      padding-left: 0.7em;
+      border-left: 2px solid black;
+      font-style: italic;
+    }
+
+    .style-compact pre {
+      margin: 0.5em 0;
+      padding: 0.35em 0.5em;
+      border: 1px solid black;
+    }
+
+    .style-compact table {
+      width: 100%;
+      margin: 0.5em 0;
+      border-collapse: collapse;
+      font-family: inherit;
+    }
+
+    .style-compact th,
+    .style-compact td {
+      padding: 0.15em 0.35em;
+      border: 1px solid black;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .style-compact hr {
+      margin: 0.7em 0;
+      border: 0;
+      border-top: 1px solid black;
+    }
+
+    /* ---------- Style 3: Spacious ---------- */
+    /* Larger text, longer lines, and wide gaps between blocks. */
+    .style-spacious {
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .style-spacious h1 {
+      margin: 0 0 0.5em;
+      font-size: 2.5rem;
+    }
+
+    .style-spacious h2 {
+      margin: 2em 0 0.6em;
+      font-size: 1.65rem;
+    }
+
+    .style-spacious h3 {
+      margin: 1.5em 0 0.4em;
+      font-size: 1.25rem;
+    }
+
+    .style-spacious p {
+      margin: 0 0 1.4em;
+    }
+
+    .style-spacious ul,
+    .style-spacious ol {
+      margin: 0.8em 0 1.5em;
+      padding-left: 1.8em;
+    }
+
+    .style-spacious li {
+      margin: 0.45em 0;
+    }
+
+    .style-spacious blockquote {
+      margin: 1.6em 0;
+      padding: 0.2em 0 0.2em 1.25em;
+      border-left: 3px solid black;
+      font-style: italic;
+    }
+
+    .style-spacious pre {
+      margin: 1.6em 0;
+      padding: 1.1em;
+      border: 1px solid black;
+    }
+
+    .style-spacious table {
+      width: 100%;
+      margin: 1.6em 0;
+      border-collapse: collapse;
+      font-family: inherit;
+    }
+
+    .style-spacious th,
+    .style-spacious td {
+      padding: 0.65em 0.75em;
+      border: 1px solid black;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .style-spacious hr {
+      margin: 2.2em 0;
+      border: 0;
+      border-top: 1px solid black;
+    }
+
+    /* ---------- Style 4: Ruled ---------- */
+    /* Black lines separate titles, sections, and the code box. */
+    .style-ruled {
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .style-ruled h1 {
+      margin: 0 0 0.45em;
+      padding-bottom: 0.25em;
+      border-bottom: 3px double black;
+      font-size: 2rem;
+    }
+
+    .style-ruled h2 {
+      margin: 1.5em 0 0.4em;
+      padding-top: 0.35em;
+      border-top: 1px solid black;
+      font-size: 1.4rem;
+    }
+
+    .style-ruled h3 {
+      margin: 1.1em 0 0.3em;
+      font-size: 1.1rem;
+      text-decoration: underline;
+    }
+
+    .style-ruled p {
+      margin: 0 0 0.9em;
+    }
+
+    .style-ruled ul,
+    .style-ruled ol {
+      margin: 0.5em 0 1em;
+      padding-left: 1.5em;
+    }
+
+    .style-ruled li {
+      margin: 0.25em 0;
+    }
+
+    .style-ruled blockquote {
+      margin: 1.2em 0;
+      padding: 0.6em 0;
+      border-top: 1px solid black;
+      border-bottom: 1px solid black;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .style-ruled pre {
+      margin: 1.2em 0;
+      padding: 0.75em;
+      border: 3px double black;
+    }
+
+    .style-ruled table {
+      width: 100%;
+      margin: 1.2em 0;
+      border: 2px solid black;
+      border-collapse: collapse;
+      font-family: inherit;
+    }
+
+    .style-ruled th,
+    .style-ruled td {
+      padding: 0.45em 0.55em;
+      border: 1px solid black;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .style-ruled hr {
+      margin: 1.6em 0;
+      border: 0;
+      border-top: 3px double black;
+    }
+
+    /* ---------- Example and code layout ---------- */
+    /* On wide screens, the example and the code windows sit side by side. */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .example-column,
+    .code-column {
+      min-width: 0;
+    }
+
+    .example-page {
+      width: 100%;
+    }
+
+    /* The outline shows which part of the example was clicked. */
+    .example-page .is-selected {
+      outline: 2px solid black;
+      outline-offset: 3px;
+    }
+
+    /* ---------- Code preview windows ---------- */
+    /* Keep the code in view while the example scrolls, when there is room. */
+    @media (min-width: 941px) and (min-height: 760px) {
+      .code-column {
+        position: sticky;
+        top: 18px;
+      }
+    }
+
+    .code-status {
+      margin: 0 0 12px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    /* Each code window has a simple black border and a title bar. */
+    .code-window {
+      border: 1px solid black;
+      background: white;
+    }
+
+    .code-window + .code-window {
+      margin-top: 18px;
+    }
+
+    .code-title {
+      margin: 0;
+      padding: 6px 10px;
+      border-bottom: 1px solid black;
+      font-size: 16px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .code-style-name {
+      font-weight: normal;
+    }
+
+    /* Long code lines scroll inside the window instead of moving the page. */
+    .code-view {
+      max-height: 300px;
+      margin: 0;
+      padding: 10px 12px;
+      overflow: auto;
+      background: white;
+      color: black;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre;
+    }
+
+    .code-view:focus-visible {
+      outline: 2px solid black;
+      outline-offset: 2px;
+    }
+
+    .code-line {
+      display: block;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .code-line:empty::before {
+      content: "\00a0";
+    }
+
+    /* Marked code is shown as white text on black, still only two colors. */
+    .code-line.is-highlighted {
+      background: black;
+      color: white;
+    }
+
+    /* On narrow screens, stack the example above the code windows. */
+    @media (max-width: 940px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .example-page,
+      .code-column {
+        max-width: 760px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+    <!-- Page title, short help text, and style buttons. -->
+    <header class="controls">
+      <p class="site-title">Formatting Examples</p>
+      <p class="intro">This page shows common text formats. Click any part of the example page to see its HTML and CSS. Pick a style to see how the CSS changes.</p>
+
+      <div class="style-picker" role="group" aria-label="Example page style">
+        <span class="picker-label">Style:</span>
+        <button type="button" data-style="plain" aria-pressed="true">Plain</button>
+        <button type="button" data-style="compact" aria-pressed="false">Compact</button>
+        <button type="button" data-style="spacious" aria-pressed="false">Spacious</button>
+        <button type="button" data-style="ruled" aria-pressed="false">Ruled</button>
+      </div>
+    </header>
+
+    <!-- On wide screens, the example and the code windows share one row. -->
+    <div class="workspace">
+      <!-- The example page. Click parts of it to mark their code. -->
+      <div class="example-column">
+        <article id="example-page" class="example-page style-plain">
+          <h1 data-code="title">A Simple Guide to Page Formatting</h1>
+          <p data-code="intro">This short page shows how common HTML elements look when the browser applies a style. Use the buttons above to compare four CSS styles.</p>
+
+          <h2 data-code="text-title">Titles and text</h2>
+          <p data-code="text-example">This paragraph shows <strong>bold text</strong>, <em>italic text</em>, and <u>underlined text</u>. You can also show a short piece of code, such as <code>&lt;p&gt;</code>, inside a sentence.</p>
+
+          <h3 data-code="small-title">A smaller heading</h3>
+          <p data-code="heading-text">Headings help readers find their way. The main title uses an <code>h1</code> heading. The sections use <code>h2</code>. The small heading above uses <code>h3</code>.</p>
+
+          <h2 data-code="lists-title">Lists</h2>
+          <p data-code="lists-text">Use a list when you have more than one item to show.</p>
+          <ul data-code="bullet-list">
+            <li data-code="bullet-one">An unordered list uses bullet points.</li>
+            <li data-code="bullet-two">Each item starts with the <code>&lt;li&gt;</code> tag.</li>
+            <li data-code="bullet-three">Keep each item short.</li>
+          </ul>
+          <ol data-code="number-list">
+            <li data-code="step-one">Write the text.</li>
+            <li data-code="step-two">Add the tags.</li>
+            <li data-code="step-three">Open the page in a browser.</li>
+          </ol>
+
+          <h2 data-code="links-title">Links</h2>
+          <p data-code="link-text">Links take the reader to another page. Here is a link to <a href="https://example.com" data-code="link">Example.com</a>. Links are black and underlined on this page.</p>
+
+          <h2 data-code="quote-title">Quotes, code, and a table</h2>
+          <blockquote data-code="quote">Simple pages are easy to read, easy to edit, and easy to share.</blockquote>
+          <pre data-code="code-block"><code>&lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></pre>
+
+          <table data-code="table">
+            <thead>
+              <tr>
+                <th data-code="th-element">Element</th>
+                <th data-code="th-purpose">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-code="td-h1"><code>&lt;h1&gt;</code></td>
+                <td data-code="td-h1-text">Shows the main title.</td>
+              </tr>
+              <tr>
+                <td data-code="td-link"><code>&lt;a&gt;</code></td>
+                <td data-code="td-link-text">Creates a link to another page.</td>
+              </tr>
+              <tr>
+                <td data-code="td-li"><code>&lt;li&gt;</code></td>
+                <td data-code="td-li-text">Adds an item to a list.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <hr data-code="divider">
+
+          <p data-code="outro">That is enough to build a clear page. Start with text and headings, then add a link or a list when you need one.</p>
+        </article>
+      </div>
+
+      <!-- Two code windows: HTML on top and CSS for the active style below. -->
+      <aside class="code-column" aria-label="Code previews">
+        <p class="code-status" id="code-status" role="status">Click an element in the example page to mark its HTML and CSS.</p>
+
+        <!-- The JavaScript fills these windows. -->
+        <section class="code-window" aria-labelledby="html-code-title">
+          <h2 class="code-title" id="html-code-title">HTML</h2>
+          <pre class="code-view" id="html-code" tabindex="0" aria-label="HTML code for the example page"></pre>
+        </section>
+
+        <section class="code-window" aria-labelledby="css-code-title">
+          <h2 class="code-title" id="css-code-title">CSS: <span class="code-style-name" id="css-style-name">Plain</span></h2>
+          <pre class="code-view" id="css-code" tabindex="0" aria-label="CSS code for the selected style"></pre>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Click handling, style switching, and the code previews. -->
+  <script>
+    // The page parts that the script changes.
+    const examplePage = document.querySelector("#example-page");
+    const styleButtons = document.querySelectorAll("[data-style]");
+    const htmlCode = document.querySelector("#html-code");
+    const cssCode = document.querySelector("#css-code");
+    const cssStyleName = document.querySelector("#css-style-name");
+    const codeStatus = document.querySelector("#code-status");
+
+    // Remember the active style and the part of the example that was clicked.
+    let currentStyle = "plain";
+    let selectedCodeId = null;
+
+    // Find the example element for the selected code id.
+    function getSelectedElement() {
+      if (!selectedCodeId) {
+        return null;
+      }
+      return examplePage.querySelector('[data-code="' + selectedCodeId + '"]');
+    }
+
+    // Put code lines into a window and highlight the chosen line ranges.
+    function renderLines(container, lines, highlightedRanges) {
+      container.innerHTML = "";
+
+      lines.forEach((line, index) => {
+        const lineElement = document.createElement("span");
+        lineElement.className = "code-line";
+        lineElement.textContent = line;
+
+        const isHighlighted = highlightedRanges.some(
+          ([start, end]) => index >= start && index <= end
+        );
+
+        if (isHighlighted) {
+          lineElement.classList.add("is-highlighted");
+        }
+
+        container.appendChild(lineElement);
+      });
+    }
+
+    // Scroll a code window so the marked line is in view.
+    function scrollToLine(container, lineIndex) {
+      container.scrollLeft = 0;
+
+      if (lineIndex === null) {
+        container.scrollTop = 0;
+        return;
+      }
+
+      const line = container.children[lineIndex];
+      const box = container.getBoundingClientRect();
+      const lineBox = line.getBoundingClientRect();
+      const padding = 8;
+
+      if (lineBox.top < box.top + padding || lineBox.bottom > box.bottom - padding) {
+        container.scrollTop += lineBox.top - (box.top + padding);
+      }
+    }
+
+    // Build the HTML view from a clean copy of the example page.
+    function renderHtmlPreview() {
+      const clone = examplePage.cloneNode(true);
+      const cloneSelected = selectedCodeId
+        ? clone.querySelector('[data-code="' + selectedCodeId + '"]')
+        : null;
+
+      // Remove helper attributes and the outline class from the copy.
+      clone.querySelectorAll("[data-code]").forEach((element) => {
+        element.removeAttribute("data-code");
+      });
+
+      clone.querySelectorAll(".is-selected").forEach((element) => {
+        element.classList.remove("is-selected");
+      });
+
+      clone.querySelectorAll('[class=""]').forEach((element) => {
+        element.removeAttribute("class");
+      });
+
+      // Put comments around the clicked element so its lines can be found.
+      if (cloneSelected) {
+        cloneSelected.parentNode.insertBefore(
+          document.createComment("START"),
+          cloneSelected
+        );
+        cloneSelected.parentNode.insertBefore(
+          document.createComment("END"),
+          cloneSelected.nextSibling
+        );
+      }
+
+      // Remove the markers and the extra page indentation before display.
+      const raw = clone.innerHTML.replace(/^\n/, "").replace(/\s+$/, "");
+      const rawLines = raw.split("\n");
+      const firstLine = rawLines.find((line) => line.trim()) || "";
+      const baseIndent = firstLine.match(/^ */)[0].length;
+      const indent = " ".repeat(baseIndent);
+
+      let startLine = -1;
+      let endLine = -1;
+
+      const lines = rawLines.map((line, index) => {
+        if (line.includes("<!--START-->")) {
+          startLine = index;
+        }
+        if (line.includes("<!--END-->")) {
+          endLine = index;
+        }
+
+        const cleanLine = line
+          .replace("<!--START-->", "")
+          .replace("<!--END-->", "");
+
+        return cleanLine.startsWith(indent)
+          ? cleanLine.slice(baseIndent)
+          : cleanLine;
+      });
+
+      const highlightedRanges = startLine >= 0 ? [[startLine, endLine]] : [];
+      renderLines(htmlCode, lines, highlightedRanges);
+      scrollToLine(
+        htmlCode,
+        highlightedRanges.length ? highlightedRanges[0][0] : null
+      );
+    }
+
+    // Turn one CSS rule into simple lines for the code window.
+    function formatCssRule(rule, selectors) {
+      const declarations = rule.style.cssText
+        .split(";")
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .map((part) => "  " + part + ";");
+
+      return (selectors.join(",\n") + " {\n" + declarations.join("\n") + "\n}").split("\n");
+    }
+
+    // Collect the shared rules and the rules for the active style.
+    function getCssRules(styleName) {
+      const themeClass = ".style-" + styleName;
+      const rules = [];
+
+      for (const rule of document.styleSheets[0].cssRules) {
+        if (!(rule instanceof CSSStyleRule)) {
+          continue;
+        }
+
+        const selectors = rule.selectorText
+          .split(",")
+          .map((selector) => selector.trim());
+
+        // Shared rules start with ".example-page ".
+        const isShared = selectors.every((selector) => {
+          return (
+            selector.startsWith(".example-page ") &&
+            !selector.includes(".is-selected") &&
+            !selector.includes(":first-child") &&
+            !selector.includes(":last-child") &&
+            !selector.includes(":focus-visible")
+          );
+        });
+
+        // Theme rules start with the active style name, such as ".style-plain".
+        const isTheme = selectors.every((selector) => {
+          return selector === themeClass || selector.startsWith(themeClass + " ");
+        });
+
+        if (isShared || isTheme) {
+          rules.push({ rule, selectors });
+        }
+      }
+
+      return rules;
+    }
+
+    // Check whether the clicked element matches a CSS selector.
+    function matchesSelector(element, selector) {
+      try {
+        return element.matches(selector);
+      } catch (error) {
+        return false;
+      }
+    }
+
+    // Build the CSS view and mark the rules that match the clicked element.
+    function renderCssPreview() {
+      const selectedElement = getSelectedElement();
+      const rules = getCssRules(currentStyle);
+      const lines = [];
+      const highlightedRanges = [];
+
+      cssStyleName.textContent =
+        currentStyle.charAt(0).toUpperCase() + currentStyle.slice(1);
+
+      rules.forEach((entry, index) => {
+        if (index > 0) {
+          lines.push("");
+        }
+
+        const start = lines.length;
+        lines.push(...formatCssRule(entry.rule, entry.selectors));
+        const end = lines.length - 1;
+
+        // Skip :visited because the browser does not always match it.
+        const isHighlighted =
+          selectedElement &&
+          entry.selectors.some((selector) => {
+            return (
+              !selector.includes(":visited") &&
+              matchesSelector(selectedElement, selector)
+            );
+          });
+
+        if (isHighlighted) {
+          highlightedRanges.push([start, end]);
+        }
+      });
+
+      renderLines(cssCode, lines, highlightedRanges);
+      // Show the most specific matching rule near the top of the window.
+      const targetRange = highlightedRanges[highlightedRanges.length - 1];
+      scrollToLine(cssCode, targetRange ? targetRange[0] : null);
+    }
+
+    // Outline the element, then update both code windows.
+    function selectElement(element) {
+      examplePage.querySelectorAll(".is-selected").forEach((selected) => {
+        selected.classList.remove("is-selected");
+        if (selected.getAttribute("class") === "") {
+          selected.removeAttribute("class");
+        }
+      });
+
+      element.classList.add("is-selected");
+      selectedCodeId = element.dataset.code;
+      codeStatus.textContent =
+        "Selected <" + element.tagName.toLowerCase() + ">. Its HTML and CSS are marked.";
+
+      renderHtmlPreview();
+      renderCssPreview();
+    }
+
+    // Plain clicks on a link mark its code. Ctrl, Cmd, or Shift click still opens it.
+    examplePage.addEventListener("click", (event) => {
+      const element = event.target.closest("[data-code]");
+      if (!element) {
+        return;
+      }
+
+      const link = event.target.closest("a");
+      const openLink = event.ctrlKey || event.metaKey || event.shiftKey;
+      if (link && !openLink) {
+        event.preventDefault();
+      }
+
+      selectElement(element);
+    });
+
+    // Change the style of the example and refresh the CSS window.
+    styleButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        currentStyle = button.dataset.style;
+        examplePage.className = "example-page style-" + currentStyle;
+
+        styleButtons.forEach((otherButton) => {
+          otherButton.setAttribute(
+            "aria-pressed",
+            otherButton === button ? "true" : "false"
+          );
+        });
+
+        renderCssPreview();
+      });
+    });
+
+    // Show both code windows when the page loads.
+    renderHtmlPreview();
+    renderCssPreview();
+  </script>
+</body>
+</html>
